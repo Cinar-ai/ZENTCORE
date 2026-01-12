@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZENTCORE | Beyond Horizon</title>
+    <style>
+        /* --- CORE SETTINGS --- */
+        :root {
+            --bg-color: #000000;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+            --accent-glow: rgba(255, 255, 255, 0.15);
+            --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .uppercase {
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            user-select: none;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.6;
+        }
+
+        /* --- HERO SECTION (The Black Hole) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* STARFIELD BACKGROUND */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #0b0b0b 0%, #000000 100%);
+            z-index: -2;
+        }
+
+        /* Black hole visuals removed — keep only the starfield background */
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            margin-top: 0; /* reset after removing singularity visuals */
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            line-height: 1;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, #666);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .cta-btn {
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 1rem 3rem;
+            background: transparent;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        /* --- SECTIONS --- */
+        .section {
+            padding: 8rem 3rem;
+            border-top: 1px solid #111;
+        }
+
+        .grid-tech {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .tech-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .tech-line {
+            width: 50px;
+            height: 2px;
+            background: #fff;
+            margin-bottom: 2rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 4rem 3rem;
+            border-top: 1px solid #111;
+            display: flex;
+            justify-content: space-between;
+            color: #444;
+            font-size: 0.8rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+                nav { padding: 1.5rem; }
+                .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">ZENTCORE</div>
+        <div class="nav-links">
+            <a href="mission.html">MISSION</a>
+            <a href="neural-network.html">NEURAL NETWORK</a>
+            <a href="careers.html">CAREERS</a>
+        </div>
+    </nav>
+
+    <div class="stars" id="starfield" aria-hidden="true"></div>
+
+    <section class="hero">
+        <!-- singularity removed per request — starfield provides the moving background -->
+        <div class="hero-content">
+            <div class="uppercase">Humanity 2.0</div>
+            <h1>BEYOND<br>CONSCIOUSNESS</h1>
+            <p>Zentcore operates at the intersection of artificial general intelligence (AGI) and neural interfaces, working to remove biological limits.</p>
+            <button class="cta-btn">EXPLORE</button>
+        </div>
+    </section>
+
+    <section class="section">
+    <div class="uppercase">Our Technology Stack</div>
+        <div class="grid-tech">
+            <div class="tech-card">
+                <div class="tech-line"></div>
+                <h3>Hyper-Compute</h3>
+                <p>Quantum-resistant data processing architecture. Beyond traditional silicon-based processors, powered by photonic compute.</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-line"></div>
+                <h3>Neural Lace</h3>
+                <p>Lossless data transfer between mind and cloud. High bandwidth for thought-speed communication.</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-line"></div>
+                <h3>Sentient AI</h3>
+                <p>Not just learning, but understanding — a model built on Grok architecture with ethical and logical reasoning capabilities.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="text-align: center;">
+        <h2 style="font-size: 3rem; margin-bottom: 1rem;">10<sup>18</sup> FLOPS</h2>
+    <p style="color: #666;">Target Compute Capacity</p>
+    </section>
+
+    <footer>
+        <div>ZENTCORE INDUSTRIES © 2024</div>
+        <div>
+            ISTANBUL &nbsp;/&nbsp; PALO ALTO &nbsp;/&nbsp; MARS COLONY
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced starfield: denser stars with slow drift + twinkle
+        const starContainer = document.getElementById('starfield');
+        const starCount = 220; // increased density for a richer background
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            const size = Math.random() * 2.5 + 0.5; // vary sizes a bit more
+            const twinkleDuration = Math.random() * 3 + 2; // 2-5s
+            const driftDuration = Math.random() * 40 + 20; // 20-60s for slow drift
+            const opacity = 0.25 + Math.random() * 0.75;
+
+            star.style.position = 'absolute';
+            star.style.left = x + '%';
+            star.style.top = y + '%';
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.background = '#fff';
+            star.style.borderRadius = '50%';
+            star.style.opacity = opacity;
+            // combine twinkle (short) and drift (very slow) animations
+            star.style.animation = `twinkle ${twinkleDuration}s infinite alternate, drift ${driftDuration}s linear infinite`;
+            star.style.willChange = 'opacity, transform';
+
+            // subtle 3D rendering hint
+            star.style.transform = 'translate3d(0,0,0)';
+
+            starContainer.appendChild(star);
+        }
+
+        // Add twinkle + drift keyframes dynamically
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes twinkle {
+                0% { opacity: 0.2; }
+                60% { opacity: 1; }
+                100% { opacity: 0.3; }
+            }
+
+            @keyframes drift {
+                0% { transform: translate3d(0, 0, 0); }
+                50% { transform: translate3d(8px, -14px, 0); }
+                100% { transform: translate3d(0, 0, 0); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+    </script>
+</body>
+</html>
